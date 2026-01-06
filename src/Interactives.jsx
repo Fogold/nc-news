@@ -1,13 +1,27 @@
 import ReactDropdown from "./ReactDropdown.jsx";
 import UserReactions from "./UserReactions.jsx";
+import "./App.css";
 
-function Interactives() {
+function Interactives({ postData, changeVotes }) {
+  let votes = postData.votes;
   return (
-    <div>
+    <div className="interactives">
       <div>
-        <button>Upvote</button>
-        <button>Downvote</button>
-        <div>Votes</div>
+        <button
+          onClick={() =>
+            changeVotes(1, postData.article_id || postData.comment_id)
+          }
+        >
+          Upvote
+        </button>
+        <button
+          onClick={() =>
+            changeVotes(-1, postData.article_id || postData.comment_id)
+          }
+        >
+          Downvote
+        </button>
+        <div>{votes}</div>
       </div>
       <div>
         <ReactDropdown />

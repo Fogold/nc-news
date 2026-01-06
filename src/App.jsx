@@ -7,8 +7,10 @@ import "./App.css";
 function App() {
   return (
     <div>
-      <RadioEffect />
-      <Heading />
+      <span className="banner">
+        <Heading />
+        <RadioEffect />
+      </span>
       <Body />
     </div>
   );

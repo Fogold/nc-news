@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getArticleData } from "./api.js";
+import { getArticleData, patchVotesOnArticle } from "./api.js";
 import ArticleSlate from "./ArticleSlate.jsx";
 
 function ArticleList() {
@@ -11,6 +11,18 @@ function ArticleList() {
     });
   }
 
+  function changeVotes(increment, id) {
+    setArticleData(
+      articleData.map((post) => {
+        const newPost = { ...post };
+        newPost.reactions = { ...post.reactions };
+        if (newPost.article_id === id) newPost.votes += increment;
+        return newPost;
+      })
+    );
+    patchVotesOnArticle(increment, id);
+  }
+
   useEffect(() => {
     getArticles();
   }, []);
@@ -18,7 +30,11 @@ function ArticleList() {
   return articleData.length > 0 ? (
     <ul>
       {articleData.map((article) => (
-        <ArticleSlate article={article} />
+        <ArticleSlate
+          key={article.article_id}
+          article={article}
+          changeVotes={changeVotes}
+        />
       ))}
     </ul>
   ) : (

@@ -27,6 +27,17 @@
   border: 1px solid blue;
 }
 
-img {
-  border-radius: 8px;
+.image-info-spread {
+  display: flex;
+  flex-direction: row;
+}
+
+.interactives {
+  display: flex;
+  flex-direction: row;
+}
+
+.banner {
+  display: flex;
+  flex-direction: row;
 }

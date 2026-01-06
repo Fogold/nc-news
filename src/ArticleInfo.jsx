@@ -1,12 +1,17 @@
 import "./App.css";
 
 function ArticleInfo({ article }) {
+  const date = new Date(article.created_at);
   return (
     <div className="articleInfo">
-      <div>{article.title}</div>
-      <div>{article.topic}</div>
-      <div>{article.author}</div>
-      <div>{article.created_at}</div>
+      <h2>{article.title}</h2>
+      <div>Topic: {article.topic}</div>
+      <div>Author: {article.author}</div>
+      <div>
+        Created at:
+        {" " + date.toLocaleDateString("en-GB")}
+      </div>
+      <div>Comment count: {article.comment_count}</div>
     </div>
   );
 }

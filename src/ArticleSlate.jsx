@@ -3,12 +3,14 @@ import ArticleInfo from "./ArticleInfo.jsx";
 import Interactives from "./Interactives.jsx";
 import "./App.css";
 
-function ArticleSlate({ article }) {
+function ArticleSlate({ article, changeVotes }) {
   return (
     <div className="articleSlate">
-      <Img article_img_url={article.article_img_url} />
-      <ArticleInfo article={article} />
-      <Interactives />
+      <span className="image-info-spread">
+        <Img article_img_url={article.article_img_url} />
+        <ArticleInfo article={article} />
+      </span>
+      <Interactives postData={article} changeVotes={changeVotes} />
     </div>
   );
 }
