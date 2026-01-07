@@ -1,12 +1,11 @@
 import Description from "./Description.jsx";
 import ArticleList from "./ArticleList.jsx";
-import Heading from "./Heading.jsx";
 
-function Home() {
+function Home({ articleData, changeVotes }) {
   return (
     <div>
       <Description />
-      <ArticleList />
+      <ArticleList articleData={articleData} changeVotes={changeVotes} />
     </div>
   );
 }
